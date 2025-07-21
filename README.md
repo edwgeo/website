@@ -43,7 +43,7 @@ Nginx handles the public-facing side (secure connections, static assets), while 
 
 - Create a droplet on [DigitalOcean](https://digitalocean.com) using Ubuntu.
 - Add your public SSH key during setup.
-- After it's live, SSH in:
+- After it's live, [SSH](https://www.reddit.com/r/learnprogramming/comments/1enupy/explain_ssh_keys_and_validation_like_im_five/) in (brief explanation of ssh keys):
 
 ```bash
 ssh root@<droplet-ip>
