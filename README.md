@@ -4,7 +4,7 @@ This guide walks through the full process of deploying a Flask web application u
 
 ---
 
-## 1️⃣ Prerequisites
+### 1️⃣ Prerequisites
 
 - A Flask web app
 - A domain name (e.g., `yourdomain.com`)
@@ -13,7 +13,7 @@ This guide walks through the full process of deploying a Flask web application u
 
 ---
 
-## 📖 Glossary of Terms
+### 📖 Glossary of Terms
 
 **Gunicorn (WSGI Server)**  
 Gunicorn is like the engine that runs your Python app. It:
@@ -39,7 +39,7 @@ Nginx handles the public-facing side (secure connections, static assets), while 
 
 ---
 
-## 1.  Set Up Your DigitalOcean Droplet
+### 1.  Set Up Your DigitalOcean Droplet
 
 - Create a droplet on [DigitalOcean](https://digitalocean.com) using Ubuntu.
 - Add your public SSH key during setup.
@@ -51,7 +51,7 @@ ssh root@<droplet-ip>
 
 ---
 
-## 2.  Install Required Software
+### 2.  Install Required Software
 
 ```bash
 sudo apt update && sudo apt install python3-pip nginx git -y
@@ -60,7 +60,7 @@ pip3 install flask gunicorn
 
 ---
 
-## 3. Upload Your Flask Project
+### 3. Upload Your Flask Project
 
 Your project structure should look like:
 
@@ -82,7 +82,7 @@ scp -r ./website root@<droplet-ip>:/root/
 
 ---
 
-## 4. Test Your Flask App with Gunicorn
+### 4. Test Your Flask App with Gunicorn
 
 SSH into your server and run:
 
@@ -97,7 +97,7 @@ Stop it with `Ctrl+C` for now.
 
 ---
 
-## 5. Set Up Nginx as a Reverse Proxy
+### 5. Set Up Nginx as a Reverse Proxy
 
 Create a new config:
 
@@ -131,7 +131,7 @@ sudo nginx -t && sudo systemctl reload nginx
 
 ---
 
-## 6. Point Your Domain to Your Server
+### 6. Point Your Domain to Your Server
 
 In your domain registrar's DNS settings, add A records:
 
@@ -144,7 +144,7 @@ Wait 5–30 minutes for DNS propagation.
 
 ---
 
-## 7. Add HTTPS with Let's Encrypt 🔒
+### 7. Add HTTPS with Let's Encrypt 🔒
 
 Install Certbot:
 
@@ -168,7 +168,7 @@ sudo certbot renew --dry-run
 
 ---
 
-## 8. Run Gunicorn with systemd
+### 8. Run Gunicorn with systemd
 
 Create a service file:
 
@@ -208,7 +208,7 @@ sudo systemctl status yourapp
 
 ---
 
-## 9. Deploy Updates
+### 9. Deploy Updates
 
 To deploy code changes:
 
@@ -224,7 +224,7 @@ sudo systemctl status yourapp
 
 ---
 
-## ✅ Recap
+### ✅ Recap
 
 You now have:
 - A production Flask app served with Gunicorn (Python WSGI server)
