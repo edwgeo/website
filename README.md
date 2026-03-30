@@ -208,19 +208,72 @@ sudo systemctl status yourapp
 
 ---
 
-### 9. Deploy Updates
+### 9. Initialize Git on the Droplet
 
-To deploy code changes:
+Instead of using `scp` to copy files each time, set up Git so the droplet can pull directly from GitHub.
+
+1. Initialize the repo on the droplet:
 
 ```bash
-scp -r ./website root@<droplet-ip>:/root/
-sudo systemctl restart yourapp
+cd /root/website
+git init
+git remote add origin git@github.com:yourusername/yourrepo.git
 ```
 
-To confirm:
+2. Generate an SSH key on the droplet for GitHub access:
+
 ```bash
-sudo systemctl status yourapp
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -N '' -C 'droplet-deploy'
+cat ~/.ssh/id_ed25519.pub
 ```
+
+3. Copy the public key and add it as a **Deploy key** on your GitHub repo (Settings > Deploy keys). Write access is not needed.
+
+4. Pull the repo:
+
+```bash
+git fetch origin
+git branch -M master
+git reset --hard origin/master
+```
+
+---
+
+### 10. Auto-Deploy with GitHub Actions
+
+Set up a GitHub Actions workflow so every push to `master` automatically deploys to the droplet.
+
+1. Add these **secrets** to your GitHub repo (Settings > Secrets and variables > Actions):
+   - `DROPLET_IP` — your droplet's IP address
+   - `SSH_PRIVATE_KEY` — the full contents of your **local** `~/.ssh/id_ed25519` private key (including the `BEGIN` and `END` lines)
+
+2. Create `.github/workflows/deploy.yml` in your repo:
+
+```yaml
+name: Deploy to Droplet
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.DROPLET_IP }}
+          username: root
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd /root/website
+            git pull origin master
+            systemctl restart website
+```
+
+Now every push to `master` will SSH into the droplet, pull the latest code, and restart the app.
 
 ---
 
@@ -230,7 +283,7 @@ You now have:
 - A production Flask app served with Gunicorn (Python WSGI server)
 - Nginx as a reverse proxy handling HTTPS and static assets
 - Auto-start on reboot via systemd
-- A clean deployment flow via `scp`
+- Automatic deployments via GitHub Actions on every push to `master`
 
 You're fully deployed, encrypted, and production-grade 💪
 ```
