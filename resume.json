@@ -1,0 +1,20 @@
+{
+  "name": "Edwin George",
+  "title": "Software Engineer",
+  "skills": [
+    "Python",
+    "PostgreSQL",
+    "React",
+    "AWS"
+  ],
+  "experience": [
+    {
+      "company": "ServiceNow",
+      "role": "Software Engineer"
+    },
+    {
+      "company": "Neoboard",
+      "role": "Intern"
+    }
+  ]
+}
